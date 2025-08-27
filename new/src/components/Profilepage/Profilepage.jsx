@@ -1,7 +1,7 @@
 const ProfilePage = () => {
   return (
     <div className="min-h-screen bg-gradient-to-r from-blue-600 via-blue-200 to-blue-800 flex justify-center items-center p-6">
-      <div className="bg-green-100 shadow-xl rounded-2xl w-full max-w-md p-6">
+      <div className="bg-blue-100 shadow-xl rounded-2xl w-full max-w-md p-6">
 {/* Profile Image */}
         <div className="flex flex-col items-center">
           <img

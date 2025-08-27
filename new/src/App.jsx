@@ -11,7 +11,7 @@ function App(){
     <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
-        <Route path="/otp" element={<OtpPage />} />
+        <Route path="/otp" element={<OtpPage/>} />
         <Route path="/reset" element={<Reset />} />
         <Route path="/newpassword" element={<NewPassword />} />
         <Route path="/Profilepage" element={<Profilepage/>}/>
