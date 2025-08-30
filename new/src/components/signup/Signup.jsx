@@ -1,20 +1,29 @@
 import svg1 from '../../image/google.svg'
 import {useState} from 'react'
 import { Navigate, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { signupSuccess } from "../../redux/signupSlice";
 const Signup = () => {
+    const dispatch = useDispatch();
     const navigate = useNavigate();
     const [username, setUsername] = useState("");
 const [email, setEmail] = useState("");
 const [password, setPassword] = useState("");
 const [confirmPassword, setConfirmPassword] = useState("");
 const handleSubmit = (e) => {
-    e.preventDefault();
-    if (password !== confirmPassword) {
-      alert("Passwords do not match!");
-      return;
-    }
-    console.log("Username:", username, "Email:", email, "Password:", password);
-  };
+  e.preventDefault();
+  if (password !== confirmPassword) {
+    alert("Passwords do not match!");
+    return;
+  }
+
+  // Dispatch data to Redux
+  dispatch(signupSuccess({ username, email, password }));
+
+  // Get updated data from Redux and show as alert
+  const storedUser = { username, email, password };
+  alert(`✅ User Registered:\n\nUsername: ${storedUser.username}\nEmail: ${storedUser.email}`);
+};
   return (
     <div className='min-h-screen flex justify-center items-center bg-gradient-to-r from-blue-600 via-blue-200 to-blue-800 p-8 font-serif'>
         <div className='mt-20 mx-auto  p-8 rounded-xl bg-blue-300 border-3 shadow-2xl/50 border-white/55 '>

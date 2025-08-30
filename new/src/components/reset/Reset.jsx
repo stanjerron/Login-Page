@@ -1,18 +1,20 @@
 import back from '../../image/back.svg'
 import lock from '../../image/lock.svg'
 import { useNavigate } from 'react-router-dom'
+import { useDispatch } from "react-redux";
+import { resetOtp } from "../../redux/otpSlice";
 import { useState } from 'react'
 const Reset = () => {
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   const [Input,setInput] = useState("");
-  const handleSubmit =(e) =>{
-    e.preventDefult();
-    if(!Input){
-      setError("please enter your email or mobile number");
-      return;
-    }
-    console.log("otp send to:",Input);
-  };
+  const handleSubmit = (e) => {
+  e.preventDefault();
+  const generatedOtp = "123456"; // mock OTP
+  dispatch(resetOtp());
+  console.log("OTP sent:", generatedOtp);
+  navigate("/otp");
+};
 return (
     <div className="font-serif flex justify-center items-start min-h-screen bg-gradient-to-r from-blue-600 via-blue-200 to-blue-800">
         <div className="mt-25 mx-auto rounded-2xl items-center shadow-2xl/30 bg-blue-200 p-8">

@@ -2,15 +2,19 @@ import img1 from '../../image/google.svg'
 import img2 from '../../image/gmail-02.png'
 import img3 from '../../image/github.png'
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { loginSuccess } from "../../redux/loginSlice";
 import { useState } from "react";
 const Login = () => {
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Email:", email, "Password:", password);
-  };
+  e.preventDefault();
+  dispatch(loginSuccess({ email, password })); // store in redux
+  navigate("/profilepage");
+};
 return (
 <div className="min-h-screen w-full bg-gradient-to-r from-blue-600 via-blue-200 to-blue-800 flex items-center justify-center p-8 font-serif">
   <div className="grid gap-x-20 rounded-xl bg-white/80 p-8 shadow-2xl md:grid-cols-2 sm:grid-cols-1  ">
@@ -35,11 +39,11 @@ return (
         </div>
         <div className="flex mt-15 gap-x-20 justify-center items-center">
           <button type="submit" className="bg-pink-700 px-4 py-2 rounded-2xl text-white transition hover:bg-red-700 cursor-pointer ">Login</button>
-          <button type="submit" className="bg-pink-700 px-4 py-2 rounded-2xl text-white transition hover:bg-red-700 cursor-pointer" onClick={() => navigate("/signup")}>Sign In</button>
+          <button type="submit" className="bg-pink-700 px-4 py-2 rounded-2xl text-white transition hover:bg-red-700 cursor-pointer" onClick={() => navigate("/signup")}>Sign Up</button>
         </div>
         <div className='flex justify-between mt-7'>
           <div className='flex gap-x-1'>
-        <input type="checkbox" required />
+        <input type="checkbox"/>
         <label className='text-gray-500'>Remember Me</label>
         </div>
         <p className='text-gray-500 transition cursor-pointer hover:text-gray-700'onClick={() => navigate("/Reset")}>Forget Password?</p>
